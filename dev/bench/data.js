@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798041367813,
+  "lastUpdate": 1798041425813,
   "repoUrl": "https://github.com/kurkle/color",
   "entries": {
     "HEX parsing": [
@@ -12565,6 +12565,72 @@ window.BENCHMARK_DATA = {
             "range": "±1.34%",
             "unit": "ops/sec",
             "extra": "92 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "366592060+grotti-factory[bot]@users.noreply.github.com",
+            "name": "grotti-factory[bot]",
+            "username": "grotti-factory[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "53b035f26bca455e73783294defdaca343767dcb",
+          "message": "Merge pull request #297 from kurkle/dependabot/npm_and_yarn/postcss-selector-parser-6.1.6\n\nchore(deps): bump postcss-selector-parser from 6.1.5 to 6.1.6",
+          "timestamp": "2026-12-23T15:55:49Z",
+          "tree_id": "c6807df25f76af9cd7eec7b1231ef0f16de135e4",
+          "url": "https://github.com/kurkle/color/commit/53b035f26bca455e73783294defdaca343767dcb"
+        },
+        "date": 1798041423736,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "parseInt +",
+            "value": 9662949,
+            "range": "±0.54%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "parseInt slice",
+            "value": 9638275,
+            "range": "±0.38%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "map",
+            "value": 130041366,
+            "range": "±2.67%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "map obj",
+            "value": 128256532,
+            "range": "±3.89%",
+            "unit": "ops/sec",
+            "extra": "85 samples"
+          },
+          {
+            "name": "parseInt + shift",
+            "value": 23820512,
+            "range": "±0.83%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "parseInt + shift obj",
+            "value": 23963923,
+            "range": "±0.81%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
