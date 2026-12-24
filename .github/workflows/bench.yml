@@ -41,8 +41,55 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           # Push and deploy GitHub pages branch automatically
           auto-push: true
+
+  compare:
+    name: Library comparison (shard ${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # The shard count is repeated in BENCH_SHARD and in the join step below
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - name: Build
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Install benchmark dependencies
+        run: npm ci --ignore-scripts
+        working-directory: bench
       - name: Benchmark against other libraries
-        run: node --expose-gc bench/compare.js | tee output.txt
+        env:
+          BENCH_SHARD: ${{ matrix.shard }}/2
+        # An explicit bash enables pipefail, so tee does not hide a crash
+        shell: bash
+        run: node --expose-gc bench/compare.js | tee compare-${{ matrix.shard }}.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: compare-${{ matrix.shard }}
+          path: compare-${{ matrix.shard }}.txt
+          if-no-files-found: error
+          overwrite: true
+
+  # One job stores the joined results, after the hex results, so that only one
+  # job at a time pushes to the benchmark branch
+  store:
+    name: Store comparison results
+    needs: [benchmark, compare]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: compare-*
+          merge-multiple: true
+          path: compare-results
+      - name: Join compare results
+        run: cat compare-results/compare-1.txt compare-results/compare-2.txt > output.txt
       - name: Store compare results
         uses: rhysd/github-action-benchmark@v1
         with:

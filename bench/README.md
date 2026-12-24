@@ -18,6 +18,8 @@ npm run compare   # node --expose-gc compare.js
 ```
 
 `compare.js` accepts an optional filter argument, e.g. `node --expose-gc compare.js parse`.
+CI also sets `BENCH_SHARD=<index>/<count>` (e.g. `1/2`) to split the suites between parallel
+jobs; without it every suite runs. The two combine.
 
 Published results: https://kurkle.github.io/color/dev/bench/
 
@@ -42,6 +44,14 @@ Each run reports absolute operations per second on whatever GitHub-hosted runner
 to pick up that job, and runners vary enormously: the fastest run in the history is about
 three times the speed of the slowest. A raw plot of this package's numbers over time is
 therefore dominated by which machine ran it, not by what the code did.
+
+Since the comparison was split into shards, one `Comparison` run is joined from two jobs,
+and `HEX parsing` runs in a third, each on its own and possibly different runner. A suite
+is never split, so comparing libraries within one case is still valid. The method below still
+derives one factor per run, so for runs made after the split it corrects runner speed less
+accurately: within `Comparison`, whose benches may come from two machines, and for
+`HEX parsing`, whose factor comes from other machines. The coefficient-of-variation figures
+below describe the archive, which predates the split.
 
 ### Method
 

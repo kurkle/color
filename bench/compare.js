@@ -7,6 +7,7 @@ import colorString from 'color-string'
 import tinycolor from 'tinycolor2'
 
 import kcolor from '../dist/color.esm.js'
+import { selectShard } from './shard.js'
 
 const { get: ostring } = colorString
 
@@ -145,7 +146,8 @@ const filterFn = filter ? (bench) => bench.name.startsWith(filter) : () => true
 
 // Run suites in sequence with async/await to prevent memory pressure
 // This is more efficient than running all suites in parallel
-for (const suite of benchmarkSuites) {
+// BENCH_SHARD=<index>/<count> runs only that share of the suites (used by CI)
+for (const suite of selectShard(benchmarkSuites, process.env.BENCH_SHARD)) {
   // A suite without matching benchmarks never emits 'complete', so skip it
   const selected = suite.filter(filterFn)
   if (selected.length === 0) continue
