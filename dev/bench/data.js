@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798221678515,
+  "lastUpdate": 1798366144139,
   "repoUrl": "https://github.com/kurkle/color",
   "entries": {
     "HEX parsing": [
@@ -12895,6 +12895,72 @@ window.BENCHMARK_DATA = {
             "range": "±0.99%",
             "unit": "ops/sec",
             "extra": "92 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "jukka.kurkela@gmail.com",
+            "name": "Jukka Kurkela",
+            "username": "kurkle"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f5568c43b5dd9ac76b9550baf54df7476b24cc29",
+          "message": "Merge pull request #305 from kurkle/grotti/issue-304\n\nci: stop installing and building twice in the compressed-size job",
+          "timestamp": "2026-12-27T12:07:47+02:00",
+          "tree_id": "a0759041aa22243c54d0502129b967ed6a5319d6",
+          "url": "https://github.com/kurkle/color/commit/f5568c43b5dd9ac76b9550baf54df7476b24cc29"
+        },
+        "date": 1798366142508,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "parseInt +",
+            "value": 9698385,
+            "range": "±0.41%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "parseInt slice",
+            "value": 9602501,
+            "range": "±0.41%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "map",
+            "value": 119382717,
+            "range": "±4.73%",
+            "unit": "ops/sec",
+            "extra": "81 samples"
+          },
+          {
+            "name": "map obj",
+            "value": 126673663,
+            "range": "±4.81%",
+            "unit": "ops/sec",
+            "extra": "84 samples"
+          },
+          {
+            "name": "parseInt + shift",
+            "value": 23286712,
+            "range": "±1.28%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "parseInt + shift obj",
+            "value": 23532512,
+            "range": "±1.02%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
