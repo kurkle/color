@@ -9,8 +9,12 @@ jobs:
   benchmark:
     name: Performance comparison
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 26
@@ -28,30 +32,53 @@ jobs:
         run: npm ci --ignore-scripts
         working-directory: bench
       - name: Benchmark hex parsing
-        run: node --expose-gc bench/hexbench.js | tee output.txt
+        shell: bash
+        run: node --expose-gc bench/hexbench.js | tee hex.txt
+      - name: Benchmark against other libraries
+        shell: bash
+        run: node --expose-gc bench/compare.js | tee compare.txt
+      - name: Validate benchmark outputs
+        run: |
+          for file in hex.txt compare.txt; do
+            if ! test -f "$file"; then
+              echo "Missing benchmark output: $file" >&2
+              exit 1
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: |
+            hex.txt
+            compare.txt
+          if-no-files-found: error
+
+  publish:
+    needs: benchmark
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: benchmark-results
+          path: ${{ runner.temp }}/benchmark-results
       - name: Store hex parsing results
         uses: rhysd/github-action-benchmark@v1
         with:
           name: HEX parsing
-          # What benchmark tool the output.txt came from
           tool: 'benchmarkjs'
-          # Where the output from the benchmark tool is stored
-          output-file-path: output.txt
-          # Personal access token to deploy GitHub Pages branch
+          output-file-path: ${{ runner.temp }}/benchmark-results/hex.txt
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          # Push and deploy GitHub pages branch automatically
           auto-push: true
-      - name: Benchmark against other libraries
-        run: node --expose-gc bench/compare.js | tee output.txt
       - name: Store compare results
         uses: rhysd/github-action-benchmark@v1
         with:
           name: Comparison
-          # What benchmark tool the output.txt came from
           tool: 'benchmarkjs'
-          # Where the output from the benchmark tool is stored
-          output-file-path: output.txt
-          # Personal access token to deploy GitHub Pages branch
+          output-file-path: ${{ runner.temp }}/benchmark-results/compare.txt
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          # Push and deploy GitHub pages branch automatically
           auto-push: true
