@@ -1,0 +1,82 @@
+alpha|@kurkle/color
+alpha|chartjs-color
+alpha|chroma-js
+clearer|@kurkle/color
+clearer|chartjs-color
+clone|@kurkle/color
+clone|chartjs-color
+darken|@kurkle/color
+darken|chartjs-color
+darken|chroma-js
+desaturate|@kurkle/color
+desaturate|chartjs-color
+desaturate|chroma-js
+hexString|@kurkle/color
+hexString|chartjs-color
+hslString|@kurkle/color
+hslString|chartjs-color
+lighten|@kurkle/color
+lighten|chartjs-color
+mix|@kurkle/color
+mix|chartjs-color
+mix|chroma-js
+negate|@kurkle/color
+negate|chartjs-color
+opaquer|@kurkle/color
+opaquer|chartjs-color
+parse #555555|@kurkle/color
+parse #555555|chartjs-color
+parse #555555|chroma-js
+parse #555555|color-parse
+parse #555555|color-parser
+parse #555555|color-string
+parse #555555|tinycolor2
+parse #AABB|@kurkle/color
+parse #AABB|chartjs-color
+parse #AABB|chroma-js
+parse #AABB|color-parse
+parse #AABB|color-string
+parse #AABB|tinycolor2
+parse #a7a7a779|@kurkle/color
+parse #a7a7a779|chartjs-color
+parse #a7a7a779|chroma-js
+parse #a7a7a779|color-parse
+parse #a7a7a779|color-string
+parse #a7a7a779|tinycolor2
+parse #d6F|@kurkle/color
+parse #d6F|chartjs-color
+parse #d6F|chroma-js
+parse #d6F|color-parse
+parse #d6F|color-parser
+parse #d6F|color-string
+parse #d6F|tinycolor2
+parse blue|@kurkle/color
+parse blue|chartjs-color
+parse blue|chroma-js
+parse blue|color-parse
+parse blue|color-parser
+parse blue|color-string
+parse blue|tinycolor2
+parse hsla(240, 100, 60, 0.5)|@kurkle/color
+parse hsla(240, 100, 60, 0.5)|chartjs-color
+parse hsla(240, 100, 60, 0.5)|color-parse
+parse hsla(240, 100, 60, 0.5)|tinycolor2
+parse rgb(255, 0, 0)|@kurkle/color
+parse rgb(255, 0, 0)|chartjs-color
+parse rgb(255, 0, 0)|chroma-js
+parse rgb(255, 0, 0)|color-parse
+parse rgb(255, 0, 0)|color-parser
+parse rgb(255, 0, 0)|color-string
+parse rgb(255, 0, 0)|tinycolor2
+parse rgba(255, 0, 0, 0.5)|@kurkle/color
+parse rgba(255, 0, 0, 0.5)|chartjs-color
+parse rgba(255, 0, 0, 0.5)|chroma-js
+parse rgba(255, 0, 0, 0.5)|color-parse
+parse rgba(255, 0, 0, 0.5)|color-parser
+parse rgba(255, 0, 0, 0.5)|color-string
+parse rgba(255, 0, 0, 0.5)|tinycolor2
+rgbString|@kurkle/color
+rgbString|chartjs-color
+saturate|@kurkle/color
+saturate|chartjs-color
+saturate|chroma-js

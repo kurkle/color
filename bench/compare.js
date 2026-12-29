@@ -140,12 +140,30 @@ for (const fn of Object.keys(manipulationParams)) {
 }
 
 // run the suites
+const { COMPARISON_SHARD_INDEX, COMPARISON_SHARD_COUNT } = process.env
+const shardIndex = Number(COMPARISON_SHARD_INDEX ?? '0')
+const shardCount = Number(COMPARISON_SHARD_COUNT ?? '1')
+
+if (
+  (COMPARISON_SHARD_INDEX !== undefined || COMPARISON_SHARD_COUNT !== undefined) &&
+  (!/^\d+$/.test(COMPARISON_SHARD_INDEX ?? '') ||
+    !/^\d+$/.test(COMPARISON_SHARD_COUNT ?? '') ||
+    !Number.isSafeInteger(shardIndex) ||
+    !Number.isSafeInteger(shardCount) ||
+    shardIndex >= shardCount)
+) {
+  throw new Error(
+    'Set both COMPARISON_SHARD_INDEX and COMPARISON_SHARD_COUNT with 0 <= index < count'
+  )
+}
+
 const filter = process.argv[2]
 const filterFn = filter ? (bench) => bench.name.startsWith(filter) : () => true
 
 // Run suites in sequence with async/await to prevent memory pressure
 // This is more efficient than running all suites in parallel
-for (const suite of benchmarkSuites) {
+for (const [index, suite] of benchmarkSuites.entries()) {
+  if (index % shardCount !== shardIndex) continue
   // A suite without matching benchmarks never emits 'complete', so skip it
   const selected = suite.filter(filterFn)
   if (selected.length === 0) continue
