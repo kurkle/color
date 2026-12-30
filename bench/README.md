@@ -19,6 +19,17 @@ npm run compare   # node --expose-gc compare.js
 
 `compare.js` accepts an optional filter argument, e.g. `node --expose-gc compare.js parse`.
 
+The GitHub workflow runs comparison suites across three runners and publishes their
+combined results as one entry. All libraries for a given case run on the same runner.
+To reproduce the first hosted shard locally, run:
+
+```bash
+COMPARISON_SHARD_INDEX=0 COMPARISON_SHARD_COUNT=3 npm run compare
+```
+
+Set both variables together. The index is zero-based (0, 1, or 2 for the hosted
+workflow), and the count is the total number of shards.
+
 Published results: https://kurkle.github.io/color/dev/bench/
 
 ## History and normalisation
@@ -38,12 +49,16 @@ copy lives in [`archive/`](archive) instead:
 
 ### Why the numbers need normalising
 
-Each run reports absolute operations per second on whatever GitHub-hosted runner happened
-to pick up that job, and runners vary enormously: the fastest run in the history is about
+Each archived run reports absolute operations per second from a single GitHub-hosted
+runner, and runners vary enormously: the fastest run in the history is about
 three times the speed of the slowest. A raw plot of this package's numbers over time is
 therefore dominated by which machine ran it, not by what the code did.
 
 ### Method
+
+This method applies to single-runner history. It assumes the same runner measured
+every benchmark in a commit. Sharded publications combine measurements from
+several runners, so a single factor cannot account for their individual speeds.
 
 `scripts/normalize.mjs` derives a per-run "machine factor" and divides every bench's value
 in that run by it:
@@ -104,10 +119,9 @@ the history and catching regressions large enough to survive the noise.
 node scripts/normalize.mjs --check              # print the coefficient-of-variation numbers above
 node scripts/normalize.mjs                       # print the full normalised dataset as JSON
 node scripts/normalize.mjs --out normalized.json # write it to a file instead
-node scripts/normalize.mjs --data path/to/data.js --check   # read a raw github-action-benchmark
-                                                              # data.js instead of the archive
+node scripts/normalize.mjs --data path/to/data.js --check   # read a single-runner export
 ```
 
-Without `--data`, it reads `archive/gh-pages-2026-09-17.json.gz`. `--data` also accepts a
-raw `data.js` as served from `gh-pages` (a `window.BENCHMARK_DATA = {...}` assignment), so
-the same script normalises a fresh export without waiting for a new archive.
+Without `--data`, it reads `archive/gh-pages-2026-09-17.json.gz`. Use `--data` only with
+exports where every run came from the single-runner workflow (a
+`window.BENCHMARK_DATA = {...}` assignment).

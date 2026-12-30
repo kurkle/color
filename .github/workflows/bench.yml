@@ -7,7 +7,7 @@ on:
 
 jobs:
   benchmark:
-    name: Performance comparison
+    name: Hex parsing
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -34,27 +34,53 @@ jobs:
       - name: Benchmark hex parsing
         shell: bash
         run: node --expose-gc bench/hexbench.js | tee hex.txt
-      - name: Benchmark against other libraries
-        shell: bash
-        run: node --expose-gc bench/compare.js | tee compare.txt
-      - name: Validate benchmark outputs
-        run: |
-          for file in hex.txt compare.txt; do
-            if ! test -f "$file"; then
-              echo "Missing benchmark output: $file" >&2
-              exit 1
-            fi
-          done
+      - name: Validate hex output
+        run: test -s hex.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: benchmark-results
-          path: |
-            hex.txt
-            compare.txt
+          name: benchmark-hex
+          path: hex.txt
+          if-no-files-found: error
+
+  comparison:
+    name: Performance comparison (${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        shard: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - name: Build
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Install benchmark dependencies
+        run: npm ci --ignore-scripts
+        working-directory: bench
+      - name: Benchmark against other libraries
+        shell: bash
+        env:
+          COMPARISON_SHARD_INDEX: ${{ matrix.shard }}
+          COMPARISON_SHARD_COUNT: 3
+        run: node --expose-gc bench/compare.js | tee compare.txt
+      - name: Validate comparison output
+        run: test -s compare.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-compare-${{ matrix.shard }}
+          path: compare.txt
           if-no-files-found: error
 
   publish:
-    needs: benchmark
+    needs: [benchmark, comparison]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -64,14 +90,27 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: benchmark-results
+          pattern: benchmark-*
           path: ${{ runner.temp }}/benchmark-results
+      - name: Assemble benchmark outputs
+        shell: bash
+        working-directory: ${{ runner.temp }}/benchmark-results
+        run: |
+          for file in benchmark-hex/hex.txt benchmark-compare-{0,1,2}/compare.txt; do
+            if ! test -s "$file"; then
+              echo "Missing or empty benchmark output: $file" >&2
+              exit 1
+            fi
+          done
+          cat benchmark-compare-{0,1,2}/compare.txt > compare.txt
+          sed -nE 's/^(.*) x [0-9,.]+ ops\/sec .*/\1/p' compare.txt | LC_ALL=C sort > comparison-names.txt
+          diff -u "$GITHUB_WORKSPACE/bench/comparison-names.txt" comparison-names.txt
       - name: Store hex parsing results
         uses: rhysd/github-action-benchmark@v1
         with:
           name: HEX parsing
           tool: 'benchmarkjs'
-          output-file-path: ${{ runner.temp }}/benchmark-results/hex.txt
+          output-file-path: ${{ runner.temp }}/benchmark-results/benchmark-hex/hex.txt
           github-token: ${{ secrets.GITHUB_TOKEN }}
           auto-push: true
       - name: Store compare results
