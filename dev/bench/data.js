@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798624578499,
+  "lastUpdate": 1798624606913,
   "repoUrl": "https://github.com/kurkle/color",
   "entries": {
     "HEX parsing": [
@@ -13093,6 +13093,72 @@ window.BENCHMARK_DATA = {
             "range": "±1.11%",
             "unit": "ops/sec",
             "extra": "91 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "jukka.kurkela@gmail.com",
+            "name": "Jukka Kurkela",
+            "username": "kurkle"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "8639ba7023f97634918a51ab22d506e972ac6b73",
+          "message": "Merge pull request #313 from kurkle/grotti/issue-312\n\nrefactor: compose hue and oklch parser patterns",
+          "timestamp": "2026-12-30T11:55:01+02:00",
+          "tree_id": "4fc3dba987293d55d3002a8fdd312e59ea908a7d",
+          "url": "https://github.com/kurkle/color/commit/8639ba7023f97634918a51ab22d506e972ac6b73"
+        },
+        "date": 1798624604943,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "parseInt +",
+            "value": 9651843,
+            "range": "±0.49%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "parseInt slice",
+            "value": 9471976,
+            "range": "±0.90%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "map",
+            "value": 121071195,
+            "range": "±3.39%",
+            "unit": "ops/sec",
+            "extra": "82 samples"
+          },
+          {
+            "name": "map obj",
+            "value": 129700042,
+            "range": "±3.91%",
+            "unit": "ops/sec",
+            "extra": "84 samples"
+          },
+          {
+            "name": "parseInt + shift",
+            "value": 23705925,
+            "range": "±1.37%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "parseInt + shift obj",
+            "value": 24028252,
+            "range": "±0.78%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
