@@ -32,6 +32,27 @@ workflow), and the count is the total number of shards.
 
 Published results: https://kurkle.github.io/color/dev/bench/
 
+## Comparison name manifest
+
+`comparison-names.txt` is the exact list of published comparison names. Publication
+rejects any mismatch, including a duplicate, and writes neither the comparison nor the
+hex history.
+
+`npm run test:bench-names`, run from the repo root after `npm run build`, checks the
+manifest without timing anything. It is part of `npm test` and of the pull request checks.
+
+After an intentional change to the cases, libraries or supported operations, regenerate
+the manifest from `bench/`, after the root build and `npm ci` in `bench/`, with the
+shard variables unset:
+
+```bash
+COMPARISON_LIST=1 node compare.js | LC_ALL=C sort > comparison-names.txt
+```
+
+Review the diff and commit it with the change. A case that a library throws on is left
+out, so an unexpected missing row means that a library, this package included, stopped
+handling that case.
+
 ## History and normalisation
 
 Every result above ends up on the `gh-pages` branch, written by
