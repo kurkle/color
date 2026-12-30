@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798466160737,
+  "lastUpdate": 1798624576553,
   "repoUrl": "https://github.com/kurkle/color",
   "entries": {
     "HEX parsing": [
@@ -13027,6 +13027,72 @@ window.BENCHMARK_DATA = {
             "range": "±1.73%",
             "unit": "ops/sec",
             "extra": "90 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "jukka.kurkela@gmail.com",
+            "name": "Jukka Kurkela",
+            "username": "kurkle"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3d42774f549f3fb23801d0394a5beffd2382f683",
+          "message": "Merge pull request #309 from kurkle/grotti/issue-308\n\nci: shard library comparison benchmarks across three jobs",
+          "timestamp": "2026-12-30T11:54:34+02:00",
+          "tree_id": "2e33e00606df3c633275022861a279b8fe8a19ae",
+          "url": "https://github.com/kurkle/color/commit/3d42774f549f3fb23801d0394a5beffd2382f683"
+        },
+        "date": 1798624574673,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "parseInt +",
+            "value": 13668510,
+            "range": "±0.75%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "parseInt slice",
+            "value": 13821921,
+            "range": "±0.59%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "map",
+            "value": 183162982,
+            "range": "±4.46%",
+            "unit": "ops/sec",
+            "extra": "80 samples"
+          },
+          {
+            "name": "map obj",
+            "value": 203540560,
+            "range": "±3.98%",
+            "unit": "ops/sec",
+            "extra": "81 samples"
+          },
+          {
+            "name": "parseInt + shift",
+            "value": 33913914,
+            "range": "±2.39%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "parseInt + shift obj",
+            "value": 34566540,
+            "range": "±1.11%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
           }
         ]
       }
