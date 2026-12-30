@@ -112,7 +112,7 @@ export function rgb2hsl(color: RGBA): number[] {
     h = hueValue(r, g, b, d, max)
     h = h * 60 + 0.5
   }
-  return [h | 0, s || 0, l]
+  return [Math.trunc(h) || 0, s || 0, l]
 }
 
 /**

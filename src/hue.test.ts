@@ -7,6 +7,10 @@ import { hsl2rgb, hsl2rgbn, hslString, hsv2rgb, hueParse, hwb2rgb, rgb2hsl, rota
 
 describe('hue.ts', () => {
   describe('rgb2hsl', () => {
+    it('returns zero hue when a channel is NaN', () => {
+      expect(rgb2hsl({ a: 255, b: 0, g: 0, r: NaN })[0]).toBe(0)
+    })
+
     it('should convert RGB to HSL correctly', () => {
       // Red
       expect(rgb2hsl({ a: 255, b: 0, g: 0, r: 255 })).toEqual([0, 1, 0.5])
