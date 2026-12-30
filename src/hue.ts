@@ -145,7 +145,7 @@ export function hsl2rgb(h: number | number[], s?: number, l?: number): number[] 
 
 /**
  * Convert hwb to rgb
- * @param h - hue | [h, s, l]
+ * @param h - hue | [h, w, b]
  * @param w - whiteness
  * @param b - blackness
  * @returns
@@ -156,7 +156,7 @@ export function hwb2rgb(h: number | number[], w?: number, b?: number): number[] 
 
 /**
  * Convert hsv to rgb
- * @param h - hue | [h, s, l]
+ * @param h - hue | [h, s, v]
  * @param s - saturation
  * @param v - value
  * @returns
