@@ -92,6 +92,18 @@ describe('oklch.ts', () => {
   })
 
   describe('oklchParse', () => {
+    it('parses comma-separated alpha and percent components with grad hues', () => {
+      expect(oklchParse('oklch(0.7,0.15,200,50%)')).toEqual({ a: 128, b: 195, g: 185, r: 0 })
+      expect(oklchParse('oklch(70% 50% 200grad / none)')).toMatchObject({ a: 0 })
+    })
+
+    it('rejects unsupported oklch function syntax', () => {
+      expect(oklchParse('OKLCH(0.7 0.15 200)')).toBeUndefined()
+      expect(oklchParse('oklch(0.7 0.15 200 deg)')).toBeUndefined()
+      expect(oklchParse('oklch(0.7 0.15 200x)')).toBeUndefined()
+      expect(oklchParse('oklch(0.7deg 0.15 200)')).toBeUndefined()
+    })
+
     it('should parse numeric L, C and H', () => {
       expect(oklchParse('oklch(0.7 0.15 200)')).toEqual({ a: 255, b: 195, g: 185, r: 0 })
     })

@@ -211,6 +211,19 @@ describe('hue.ts', () => {
   })
 
   describe('hueParse', () => {
+    it('parses comma-separated alpha, slash alpha and degree hues', () => {
+      expect(hueParse('hsl(0,100%,50%,50%)')).toEqual({ a: 128, b: 0, g: 0, r: 255 })
+      expect(hueParse('hsv(0 100% 100% / .5)')).toEqual({ a: 128, b: 0, g: 0, r: 255 })
+      expect(hueParse('hsl(0deg,100%,50%)')).toEqual({ a: 255, b: 0, g: 0, r: 255 })
+    })
+
+    it('rejects unsupported hue function syntax', () => {
+      expect(hueParse('HSL(0,100%,50%)')).toBeUndefined()
+      expect(hueParse('hsl(0,100,50%)')).toBeUndefined()
+      expect(hueParse('hsl(0rad,100%,50%)')).toBeUndefined()
+      expect(hueParse('hsl (0,100%,50%)')).toBeUndefined()
+    })
+
     it('should parse HSL color strings correctly', () => {
       // Red
       expect(hueParse('hsl(0, 100%, 50%)')).toEqual({

@@ -10,8 +10,17 @@ import { b2n, n2b, n2p, parseAlpha } from './byte.js'
 /**
  * @hidden
  */
-const HUE_RE =
-  /^(hsla?|hwb|hsv)\(\s*([-+.e\d]+)(?:deg)?[\s,]+([-+.e\d]+)%[\s,]+([-+.e\d]+)%(?:[\s,/]+([-+.e\d]+)(%)?)?\s*\)$/
+const NUMBER = String.raw`([-+.e\d]+)`
+/** @hidden */
+const SEPARATOR = String.raw`[\s,]+`
+/** @hidden */
+const PERCENT = `${NUMBER}%`
+/** @hidden */
+const ALPHA = String.raw`(?:[\s,/]+${NUMBER}(%)?)?`
+/** @hidden */
+const HUE_RE = new RegExp(
+  String.raw`^(hsla?|hwb|hsv)\(\s*${NUMBER}(?:deg)?${SEPARATOR}${PERCENT}${SEPARATOR}${PERCENT}${ALPHA}\s*\)$`
+)
 
 /**
  * Converts hsl to rgb normalized

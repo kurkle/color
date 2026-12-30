@@ -11,8 +11,17 @@ import { linear2srgb, srgb2linear } from './srgb.js'
 /**
  * @hidden
  */
-const OKLCH_RE =
-  /^oklch\(\s*([-+.e\d]+|none)(%)?[\s,]+([-+.e\d]+|none)(%)?[\s,]+([-+.e\d]+|none)(deg|rad|grad|turn)?(?:[\s,/]+([-+.e\d]+|none)(%)?)?\s*\)$/
+const VALUE = String.raw`([-+.e\d]+|none)`
+/** @hidden */
+const SEPARATOR = String.raw`[\s,]+`
+/** @hidden */
+const AMOUNT = `${VALUE}(%)?`
+/** @hidden */
+const ALPHA = String.raw`(?:[\s,/]+${AMOUNT})?`
+/** @hidden */
+const OKLCH_RE = new RegExp(
+  String.raw`^oklch\(\s*${AMOUNT}${SEPARATOR}${AMOUNT}${SEPARATOR}${VALUE}(deg|rad|grad|turn)?${ALPHA}\s*\)$`
+)
 
 /**
  * Hue unit conversion factors to degrees
