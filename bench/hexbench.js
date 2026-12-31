@@ -33,7 +33,7 @@ const str = '#Af08Df88'
 function warmup() {
   let sink = 0
   for (let i = 0; i < 1000; i++) {
-    sink += parseInt(str.slice(0, 2), 16)
+    sink += Number.parseInt(str.slice(0, 2), 16)
     sink += (map[str[0]] << 4) | map[str[1]]
   }
   return sink
@@ -47,16 +47,16 @@ const suite = new benchmark.Suite({
 
 suite
   .add('parseInt +', () => [
-    parseInt(str[1] + str[2], 16),
-    parseInt(str[3] + str[4], 16),
-    parseInt(str[5] + str[6], 16),
-    parseInt(str[7] + str[8], 16),
+    Number.parseInt(str[1] + str[2], 16),
+    Number.parseInt(str[3] + str[4], 16),
+    Number.parseInt(str[5] + str[6], 16),
+    Number.parseInt(str[7] + str[8], 16),
   ])
   .add('parseInt slice', () => [
-    parseInt(str.slice(1, 3), 16),
-    parseInt(str.slice(3, 5), 16),
-    parseInt(str.slice(5, 7), 16),
-    parseInt(str.slice(7, 9), 16),
+    Number.parseInt(str.slice(1, 3), 16),
+    Number.parseInt(str.slice(3, 5), 16),
+    Number.parseInt(str.slice(5, 7), 16),
+    Number.parseInt(str.slice(7, 9), 16),
   ])
   .add('map', () => [
     (map[str[1]] << 4) | map[str[2]],
@@ -71,11 +71,11 @@ suite
     r: (map[str[1]] << 4) | map[str[2]],
   }))
   .add('parseInt + shift', () => {
-    const v = parseInt(str.slice(1), 16)
+    const v = Number.parseInt(str.slice(1), 16)
     return [(v & 0xff000000) >>> 24, (v & 0xff0000) >> 16, (v & 0xff00) >> 8, v & 0xff]
   })
   .add('parseInt + shift obj', () => {
-    const v = parseInt(str.slice(1), 16)
+    const v = Number.parseInt(str.slice(1), 16)
     return {
       a: v & 0xff,
       b: (v & 0xff00) >> 8,
