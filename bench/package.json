@@ -12,6 +12,7 @@
   "name": "@kurkle/color-bench",
   "private": true,
   "scripts": {
+    "check-names": "COMPARISON_LIST=1 node compare.js | LC_ALL=C sort | diff -u comparison-names.txt -",
     "compare": "node --expose-gc compare.js",
     "hex": "node --expose-gc hexbench.js"
   },

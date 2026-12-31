@@ -167,6 +167,18 @@ for (const [index, suite] of benchmarkSuites.entries()) {
   // A suite without matching benchmarks never emits 'complete', so skip it
   const selected = suite.filter(filterFn)
   if (selected.length === 0) continue
+  // List the names that would be published, without timing them
+  if (process.env.COMPARISON_LIST) {
+    selected.forEach((bench) => {
+      try {
+        bench.fn()
+        console.log(bench.name)
+      } catch {
+        // A library that cannot handle the case is not published either
+      }
+    })
+    continue
+  }
   await new Promise((resolve) => {
     selected
       .on('cycle', cycle)
