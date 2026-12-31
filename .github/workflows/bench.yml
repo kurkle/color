@@ -23,6 +23,7 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm run lint
+          npm run typecheck
           npm run build
       - name: Test
         run: npm test
@@ -61,6 +62,7 @@ jobs:
       - name: Build
         run: |
           npm ci --ignore-scripts
+          npm run typecheck
           npm run build
       - name: Install benchmark dependencies
         run: npm ci --ignore-scripts

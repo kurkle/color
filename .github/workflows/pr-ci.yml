@@ -42,5 +42,5 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           pattern: "./dist/*.{js,cjs}"
-          build-script: npm run build
+          build-script: node scripts/build.js
           install-script: npm ci --ignore-scripts
