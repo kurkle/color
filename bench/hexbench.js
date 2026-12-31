@@ -40,49 +40,71 @@ function warmup() {
 }
 warmup()
 
-const suite = new benchmark.Suite({
-  maxTime: 1,
-  minSamples: 5,
-})
+const suite = new benchmark.Suite()
+const options = { maxTime: 2.5, minSamples: 5 }
 
 suite
-  .add('parseInt +', () => [
-    Number.parseInt(str[1] + str[2], 16),
-    Number.parseInt(str[3] + str[4], 16),
-    Number.parseInt(str[5] + str[6], 16),
-    Number.parseInt(str[7] + str[8], 16),
-  ])
-  .add('parseInt slice', () => [
-    Number.parseInt(str.slice(1, 3), 16),
-    Number.parseInt(str.slice(3, 5), 16),
-    Number.parseInt(str.slice(5, 7), 16),
-    Number.parseInt(str.slice(7, 9), 16),
-  ])
-  .add('map', () => [
-    (map[str[1]] << 4) | map[str[2]],
-    (map[str[3]] << 4) | map[str[4]],
-    (map[str[5]] << 4) | map[str[6]],
-    (map[str[7]] << 4) | map[str[8]],
-  ])
-  .add('map obj', () => ({
-    a: (map[str[7]] << 4) | map[str[8]],
-    b: (map[str[5]] << 4) | map[str[6]],
-    g: (map[str[3]] << 4) | map[str[4]],
-    r: (map[str[1]] << 4) | map[str[2]],
-  }))
-  .add('parseInt + shift', () => {
-    const v = Number.parseInt(str.slice(1), 16)
-    return [(v & 0xff000000) >>> 24, (v & 0xff0000) >> 16, (v & 0xff00) >> 8, v & 0xff]
-  })
-  .add('parseInt + shift obj', () => {
-    const v = Number.parseInt(str.slice(1), 16)
-    return {
-      a: v & 0xff,
-      b: (v & 0xff00) >> 8,
-      g: (v & 0xff0000) >> 16,
-      r: (v & 0xff000000) >>> 24,
-    }
-  })
+  .add(
+    'parseInt +',
+    () => [
+      Number.parseInt(str[1] + str[2], 16),
+      Number.parseInt(str[3] + str[4], 16),
+      Number.parseInt(str[5] + str[6], 16),
+      Number.parseInt(str[7] + str[8], 16),
+    ],
+    options
+  )
+  .add(
+    'parseInt slice',
+    () => [
+      Number.parseInt(str.slice(1, 3), 16),
+      Number.parseInt(str.slice(3, 5), 16),
+      Number.parseInt(str.slice(5, 7), 16),
+      Number.parseInt(str.slice(7, 9), 16),
+    ],
+    options
+  )
+  .add(
+    'map',
+    () => [
+      (map[str[1]] << 4) | map[str[2]],
+      (map[str[3]] << 4) | map[str[4]],
+      (map[str[5]] << 4) | map[str[6]],
+      (map[str[7]] << 4) | map[str[8]],
+    ],
+    options
+  )
+  .add(
+    'map obj',
+    () => ({
+      a: (map[str[7]] << 4) | map[str[8]],
+      b: (map[str[5]] << 4) | map[str[6]],
+      g: (map[str[3]] << 4) | map[str[4]],
+      r: (map[str[1]] << 4) | map[str[2]],
+    }),
+    options
+  )
+  .add(
+    'parseInt + shift',
+    () => {
+      const v = Number.parseInt(str.slice(1), 16)
+      return [(v & 0xff000000) >>> 24, (v & 0xff0000) >> 16, (v & 0xff00) >> 8, v & 0xff]
+    },
+    options
+  )
+  .add(
+    'parseInt + shift obj',
+    () => {
+      const v = Number.parseInt(str.slice(1), 16)
+      return {
+        a: v & 0xff,
+        b: (v & 0xff00) >> 8,
+        g: (v & 0xff0000) >> 16,
+        r: (v & 0xff000000) >>> 24,
+      }
+    },
+    options
+  )
   .on('cycle', (event) => {
     console.log(String(event.target))
     // Force garbage collection between benchmarks if available

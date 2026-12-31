@@ -8,7 +8,8 @@ import { runInNewContext } from 'node:vm'
 function collectCases() {
   const cases = {}
   class Suite {
-    add(name, fn) {
+    add(name, fn, options) {
+      expect(options, name).toEqual({ maxTime: 2.5, minSamples: 5 })
       cases[name] = fn
       return this
     }
