@@ -4,13 +4,9 @@ import { visualizer } from 'esbuild-visualizer'
 
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 
 // Get absolute paths for executables
 const nodePath = process.execPath // Path to the Node.js executable
-// The TypeScript compiler from this project's own dependencies, resolved by Node
-// instead of through a guessed npm installation layout.
-const tscPath = createRequire(import.meta.url).resolve('typescript/bin/tsc')
 
 // Read package.json
 const pkg = JSON.parse(readFileSync('./package.json', 'utf8'))
@@ -60,39 +56,13 @@ try {
   process.exit(1)
 }
 
-// Generate TypeScript declaration files
-try {
-  console.log('Generating TypeScript declaration files...')
-  runStep('Generating TypeScript declaration files', [
-    tscPath,
-    '--project',
-    'tsconfig.build.json',
-    '--declaration',
-    '--emitDeclarationOnly',
-    '--outDir',
-    'dist',
-  ])
-  console.log('TypeScript declaration files generated successfully.')
-} catch (error) {
-  console.error(error, 'Error generating TypeScript declaration files')
-}
-
-// Banner generation (similar to current rollup config)
+// Banner added to the top of every bundle
 const banner = `/*!
  * ${pkg.name} v${pkg.version}
  * ${pkg.homepage}
  * (c) ${new Date().getFullYear()} Jukka Kurkela
  * Released under the MIT License
  */`
-
-// Run TypeScript compiler for declaration files
-console.log('Running TypeScript compiler for type checking...')
-try {
-  runStep('TypeScript type check', [tscPath, '--noEmit'])
-} catch (error) {
-  console.error(error, 'TypeScript compilation failed. Fix the errors before building.')
-  process.exit(1)
-}
 
 // Build functions
 async function buildESM() {

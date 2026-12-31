@@ -24,7 +24,8 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "node scripts/build.js && kurkle-build-cjs-types",
+    "build": "npm run build:types && node scripts/build.js",
+    "build:types": "tsc --project tsconfig.build.json --declaration --emitDeclarationOnly --noEmitOnError --outDir dist && kurkle-build-cjs-types",
     "lint": "biome check",
     "format": "biome check --write",
     "test": "vitest run && npm run test:chartjs && npm run test:pack",
