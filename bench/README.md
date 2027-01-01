@@ -19,16 +19,10 @@ npm run compare   # node --expose-gc compare.js
 
 `compare.js` accepts an optional filter argument, e.g. `node --expose-gc compare.js parse`.
 
-The GitHub workflow runs comparison suites across three runners and publishes their
-combined results as one entry. All libraries for a given case run on the same runner.
-To reproduce the first hosted shard locally, run:
-
-```bash
-COMPARISON_SHARD_INDEX=0 COMPARISON_SHARD_COUNT=3 npm run compare
-```
-
-Set both variables together. The index is zero-based (0, 1, or 2 for the hosted
-workflow), and the count is the total number of shards.
+The GitHub workflow runs hex parsing and the full comparison in sequence on one
+runner per commit. Runner speeds vary, and normalisation applies one machine factor
+to both suites. Keep both benchmarks on the same runner and retain the current
+sampling settings to preserve comparability across commits.
 
 Published results: https://kurkle.github.io/color/dev/bench/
 
@@ -42,8 +36,7 @@ hex history.
 manifest without timing anything. It is part of `npm test` and of the pull request checks.
 
 After an intentional change to the cases, libraries or supported operations, regenerate
-the manifest from `bench/`, after the root build and `npm ci` in `bench/`, with the
-shard variables unset:
+the manifest from `bench/`, after the root build and `npm ci` in `bench/`, using:
 
 ```bash
 COMPARISON_LIST=1 node compare.js | LC_ALL=C sort > comparison-names.txt
@@ -145,4 +138,7 @@ node scripts/normalize.mjs --data path/to/data.js --check   # read a single-runn
 
 Without `--data`, it reads `archive/gh-pages-2026-09-17.json.gz`. Use `--data` only with
 exports where every run came from the single-runner workflow (a
-`window.BENCHMARK_DATA = {...}` assignment).
+`window.BENCHMARK_DATA = {...}` assignment). Before passing an export to
+`normalize.mjs`, exclude `3d42774f5`, `8639ba702`, `f36f1dd44`, `88e039bfa`,
+`7ab2764c4`, `95fe14483`, and any later commits published with the split workflow
+before single-runner execution was restored. Remove them from both suites.
