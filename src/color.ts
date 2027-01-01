@@ -268,7 +268,7 @@ export default class Color {
    */
   opaquer(ratio: number): this {
     const rgb = this._rgb
-    rgb.a *= 1 + ratio
+    rgb.a = Math.min(rgb.a * (1 + ratio), 255)
     return this
   }
 

@@ -222,6 +222,13 @@ describe('Color Manipulation', () => {
       )
       expect(new Color('rgba(10, 10, 10, 0.8)').opaquer(0.5).rgbString()).toBe('rgb(10, 10, 10)')
     })
+
+    it('should not raise alpha above 1', () => {
+      const color = new Color('rgba(10, 10, 10, 0.8)').opaquer(0.5)
+      expect(color.rgb.a).toBe(1)
+      expect(color.hexString()).toBe('#0A0A0A')
+      expect(color.clearer(0.5).rgbString()).toBe('rgba(10, 10, 10, 0.5)')
+    })
   })
 
   describe('Lightness Manipulation', () => {
