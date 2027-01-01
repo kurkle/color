@@ -3,16 +3,14 @@
 Performance comparisons for `@kurkle/color`, including against other color libraries
 (`chroma-js`, `tinycolor2`, `color-parse`, `color-string`, `color-parser`, `chartjs-color`).
 
-These comparison libraries are only needed here, so they live in this directory's own
-`package.json` instead of the root one — running `npm ci` at the repo root does not
-install them.
+These comparison libraries are development dependencies in the root `package.json`, so one
+`npm ci` at the repo root installs them and `npm test` needs no network after it.
 
 ## Running
 
 ```bash
 npm run build   # from the repo root, so bench/../dist exists
 cd bench
-npm install
 npm run hex       # node --expose-gc hexbench.js
 npm run compare   # node --expose-gc compare.js
 ```
@@ -36,7 +34,7 @@ hex history.
 manifest without timing anything. It is part of `npm test` and of the pull request checks.
 
 After an intentional change to the cases, libraries or supported operations, regenerate
-the manifest from `bench/`, after the root build and `npm ci` in `bench/`, using:
+the manifest from `bench/`, after the root build, using:
 
 ```bash
 COMPARISON_LIST=1 node compare.js | LC_ALL=C sort > comparison-names.txt
