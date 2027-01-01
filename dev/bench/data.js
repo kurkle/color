@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798841050991,
+  "lastUpdate": 1798841648503,
   "repoUrl": "https://github.com/kurkle/color",
   "entries": {
     "HEX parsing": [
@@ -13819,6 +13819,72 @@ window.BENCHMARK_DATA = {
             "range": "±0.78%",
             "unit": "ops/sec",
             "extra": "90 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "366592060+grotti-factory[bot]@users.noreply.github.com",
+            "name": "grotti-factory[bot]",
+            "username": "grotti-factory[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "ccea2ffc210a7351afb23ace3d9010dae1ab433d",
+          "message": "Merge pull request #340 from kurkle/dependabot/npm_and_yarn/dev-dependencies-67233f209e\n\nchore(deps-dev): bump the dev-dependencies group with 2 updates",
+          "timestamp": "2027-01-01T22:10:28Z",
+          "tree_id": "c7dae8cb6aacb2c9f904500559589a4319cd1da4",
+          "url": "https://github.com/kurkle/color/commit/ccea2ffc210a7351afb23ace3d9010dae1ab433d"
+        },
+        "date": 1798841646238,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "parseInt +",
+            "value": 7852459,
+            "range": "±0.53%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "parseInt slice",
+            "value": 7811225,
+            "range": "±0.38%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "map",
+            "value": 97713657,
+            "range": "±3.64%",
+            "unit": "ops/sec",
+            "extra": "80 samples"
+          },
+          {
+            "name": "map obj",
+            "value": 104477467,
+            "range": "±3.71%",
+            "unit": "ops/sec",
+            "extra": "80 samples"
+          },
+          {
+            "name": "parseInt + shift",
+            "value": 19528046,
+            "range": "±0.84%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "parseInt + shift obj",
+            "value": 19711699,
+            "range": "±0.90%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
           }
         ]
       }
