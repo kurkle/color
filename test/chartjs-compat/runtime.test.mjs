@@ -20,9 +20,9 @@ import { test } from 'node:test'
 // export, `new Color(input)`, chainable `saturate()`/`darken()`, and
 // `hexString()` - including its `undefined` return for invalid input.
 //
-// `link.js` makes chart.js's own `@kurkle/color` dependency (chart.js
-// declares ^0.3.0) resolve to this repo instead, so importing `chart.js/helpers` below runs Chart.js's real,
-// installed code against this repo's own built `dist/color.esm.js`
+// `link.js` makes Chart.js's `@kurkle/color` dependency (declared as `^0.6.6`
+// in Chart.js 4.6.4) resolve to this repo, so importing `chart.js/helpers`
+// runs Chart.js's installed code against this repo's built `dist/color.esm.js`
 // artifact - the same artifact real consumers get from npm - through the
 // same `exports` entry point a real consumer would use. That's what makes
 // this an integration test rather than a hand-rolled re-creation of the
