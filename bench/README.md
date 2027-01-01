@@ -50,9 +50,12 @@ handling that case.
 
 Every result above ends up on the `gh-pages` branch, written by
 [`rhysd/github-action-benchmark`](https://github.com/rhysd/github-action-benchmark) since
-2020-02-07. That branch is force-pushed by the benchmark action on every run and carries
-no other history, so it is one force-push away from losing six years of data. A point-in-time
-copy lives in [`archive/`](archive) instead:
+2020-02-07. The branch history includes both benchmark publication and documentation
+deployment commits. For example, source commit `95fe14483` has separate HEX parsing
+(`30cbb20`) and Comparison (`5ab0fb5`) publications, followed by a documentation deployment
+(`88560cc`). To recover published results, retrieve `dev/bench/data.js` from a retained
+publication commit. For both suites in this example, use `git show 5ab0fb5:dev/bench/data.js`
+because that commit contains both results. A point-in-time fallback lives in [`archive/`](archive):
 
 - `archive/gh-pages-2026-09-17.json.gz` — a gzip of the `data.js` this repo's `gh-pages`
   branch served on that date, reshaped to plain JSON (`{ capturedAt, source, repoUrl,
