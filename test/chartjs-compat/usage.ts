@@ -2,24 +2,19 @@ import type { ChartOptions } from 'chart.js'
 
 import color, { Color } from '@kurkle/color'
 
-// Chart.js's own getHoverColor, verbatim (dist/chunks/helpers.dataset.js),
-// declares a `string` return type for the wrapped call below:
+// Chart.js 4.6.4 declares `getHoverColor(value: string): string`, with separate
+// overloads returning `CanvasGradient` and `CanvasPattern` for those inputs.
+// The implementation in dist/chunks/helpers.dataset.js is:
 //
 //   function getHoverColor(value) {
 //     return isPatternOrGradient(value) ? value : new Color(value).saturate(0.5).darken(0.1).hexString();
 //   }
 //
-// @kurkle/color >= 0.5 correctly types hexString() as `string | undefined`
-// (0.4's `string` return type was a lie: it also returned `undefined` for
-// invalid input at runtime, only the type didn't say so). That means
-// chart.js's own helpers source, typed verbatim against this package's
-// current types, no longer type-checks. This is a real, currently-open gap
-// in chart.js's own types, not a mistake in this package - it doesn't get
-// silently worked around here.
+// The string branch calls `hexString()`, which returns `undefined` for an
+// invalid color string. The equivalent call is typed as `string | undefined`
+// here, exposing the mismatch with Chart.js's declared `string` return type.
 //
-// @ts-expect-error @kurkle/color >= 0.5 returns string | undefined here;
-// chart.js's own type declarations have not been updated to match, and
-// need a fix on chart.js's side when it next bumps its @kurkle/color range.
+// @ts-expect-error The equivalent call can return undefined.
 const chartjsVerbatim: string = new Color('#f00').saturate(0.5).darken(0.1).hexString()
 
 // The pattern a consumer must actually use against @kurkle/color >= 0.5.
