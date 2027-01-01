@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798827487946,
+  "lastUpdate": 1798841048670,
   "repoUrl": "https://github.com/kurkle/color",
   "entries": {
     "HEX parsing": [
@@ -13753,6 +13753,72 @@ window.BENCHMARK_DATA = {
             "range": "±1.27%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "jukka.kurkela@gmail.com",
+            "name": "Jukka Kurkela",
+            "username": "kurkle"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "080588a418e65971da9f3e8381fd9d3c0e2a1535",
+          "message": "Merge pull request #339 from kurkle/test/offline-fixtures",
+          "timestamp": "2027-01-02T00:00:20+02:00",
+          "tree_id": "6aa415ac6b726720be3671e2679b83c7041724f2",
+          "url": "https://github.com/kurkle/color/commit/080588a418e65971da9f3e8381fd9d3c0e2a1535"
+        },
+        "date": 1798841046299,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "parseInt +",
+            "value": 10776568,
+            "range": "±0.45%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "parseInt slice",
+            "value": 10652225,
+            "range": "±0.32%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "map",
+            "value": 126680470,
+            "range": "±4.05%",
+            "unit": "ops/sec",
+            "extra": "80 samples"
+          },
+          {
+            "name": "map obj",
+            "value": 137945740,
+            "range": "±4.00%",
+            "unit": "ops/sec",
+            "extra": "80 samples"
+          },
+          {
+            "name": "parseInt + shift",
+            "value": 26821004,
+            "range": "±0.80%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "parseInt + shift obj",
+            "value": 27267806,
+            "range": "±0.78%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
           }
         ]
       }
