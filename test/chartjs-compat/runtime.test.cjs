@@ -1,4 +1,6 @@
 const assert = require('node:assert/strict')
+const { createRequire } = require('node:module')
+const path = require('node:path')
 const { test } = require('node:test')
 
 // Same contract as runtime.test.mjs, but through Chart.js's CommonJS build
@@ -8,6 +10,13 @@ const { test } = require('node:test')
 // of `module.exports`, not only under `default`.
 
 const { color, getHoverColor } = require('chart.js/helpers')
+
+// The published package would pass every other test here.
+test('chart.js resolves @kurkle/color to the build of this repository', () => {
+  const fromChart = createRequire(require.resolve('chart.js/helpers'))
+  const build = path.join(__dirname, '..', '..', 'dist', 'color.cjs')
+  assert.equal(fromChart.resolve('@kurkle/color'), build)
+})
 
 test('require: @kurkle/color exposes Color as a named export', () => {
   const kurkle = require('@kurkle/color')

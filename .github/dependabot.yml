@@ -16,16 +16,6 @@ updates:
       # Remove this once typedoc supports TypeScript 7.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
-  - package-ecosystem: "npm"
-    directory: "/bench"
-    schedule:
-      interval: "monthly"
-    groups:
-      # Reviewing majors one at a time keeps a single blocked major from
-      # stalling every patch grouped beside it.
-      bench-dependencies:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

@@ -1,18 +1,8 @@
 {
-  "devDependencies": {
-    "@kurkle/color": "file:../..",
-    "chart.js": "4.5.1",
-    "typescript": "^6.0.3"
-  },
   "name": "chartjs-compat-fixture",
-  "overrides": {
-    "chart.js": {
-      "@kurkle/color": "file:../../../.."
-    }
-  },
   "private": true,
   "scripts": {
-    "check": "tsc --noEmit && tsc -p tsconfig.node10.json && node --test runtime.test.mjs runtime.test.cjs"
+    "check": "node link.js && tsc --noEmit && tsc -p tsconfig.node10.json && node --test runtime.test.mjs runtime.test.cjs"
   },
   "type": "module",
   "version": "0.0.0"

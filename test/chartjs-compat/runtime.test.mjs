@@ -20,9 +20,8 @@ import { test } from 'node:test'
 // export, `new Color(input)`, chainable `saturate()`/`darken()`, and
 // `hexString()` - including its `undefined` return for invalid input.
 //
-// This fixture's own `package.json` `overrides` field forces chart.js's own
-// `@kurkle/color` dependency (chart.js declares ^0.3.0) to resolve to this
-// repo instead, so importing `chart.js/helpers` below runs Chart.js's real,
+// `link.js` makes chart.js's own `@kurkle/color` dependency (chart.js
+// declares ^0.3.0) resolve to this repo instead, so importing `chart.js/helpers` below runs Chart.js's real,
 // installed code against this repo's own built `dist/color.esm.js`
 // artifact - the same artifact real consumers get from npm - through the
 // same `exports` entry point a real consumer would use. That's what makes

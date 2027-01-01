@@ -29,9 +29,6 @@ jobs:
         run: npm test
       - name: Reset
         run: git reset --hard
-      - name: Install benchmark dependencies
-        run: npm ci --ignore-scripts
-        working-directory: bench
       - name: Benchmark hex parsing
         shell: bash
         run: node --expose-gc bench/hexbench.js | tee hex.txt
