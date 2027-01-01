@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798841651216,
+  "lastUpdate": 1798842227103,
   "repoUrl": "https://github.com/kurkle/color",
   "entries": {
     "HEX parsing": [
@@ -13885,6 +13885,72 @@ window.BENCHMARK_DATA = {
             "range": "±0.90%",
             "unit": "ops/sec",
             "extra": "89 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "jukka.kurkela@gmail.com",
+            "name": "Jukka Kurkela",
+            "username": "kurkle"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "7a9783320f7394df6a0d96518ca6b0a5893edc58",
+          "message": "Merge pull request #341 from kurkle/chore/configs-1.9.7",
+          "timestamp": "2027-01-02T00:20:16+02:00",
+          "tree_id": "95a537e4287697a3fc62ad0a3e1211e7cc3f8a3d",
+          "url": "https://github.com/kurkle/color/commit/7a9783320f7394df6a0d96518ca6b0a5893edc58"
+        },
+        "date": 1798842224816,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "parseInt +",
+            "value": 13267848,
+            "range": "±0.62%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "parseInt slice",
+            "value": 13342595,
+            "range": "±0.43%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "map",
+            "value": 181598634,
+            "range": "±3.43%",
+            "unit": "ops/sec",
+            "extra": "86 samples"
+          },
+          {
+            "name": "map obj",
+            "value": 182228784,
+            "range": "±4.41%",
+            "unit": "ops/sec",
+            "extra": "80 samples"
+          },
+          {
+            "name": "parseInt + shift",
+            "value": 33215992,
+            "range": "±1.99%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "parseInt + shift obj",
+            "value": 34856639,
+            "range": "±0.97%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
